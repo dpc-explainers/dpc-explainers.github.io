@@ -82,6 +82,7 @@ table.settings td:nth-child(4) a { white-space: nowrap; }
 table.settings td:nth-child(4), table.settings th:nth-child(4) { min-width: 5.5rem; }
 table.settings.only tbody tr:not([data-m]) { display: none; }
 .opt { font: 500 0.7rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted, #777); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; align-self: center; margin-left: 10px; white-space: nowrap; }
+@media (max-width: 520px) { .head { flex-wrap: wrap; } .head h2 { flex: 1 1 calc(100% - 64px); min-width: 0; } .head .opt { margin-left: 0; } }
 .lede { font-size: 1.06rem; }
 .prose { display: flex; flex-direction: column; gap: 12px; }
 .bench { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 18px;
@@ -141,6 +142,7 @@ ol.loop b { font-family: var(--display); font-weight: 500; font-size: 1rem; disp
 .term { border-left: 4px solid var(--c); }
 .arrow { color: var(--muted); font-family: var(--mono); }
 footer { max-width: 1060px; margin: 0 auto; padding: 0 20px 60px; font-size: 0.84rem; color: var(--muted); }
+footer code { overflow-wrap: anywhere; }
 
 /* ---- parts bar, section points, drop-downs ---- */
 section, .part { scroll-margin-top: 104px; }
