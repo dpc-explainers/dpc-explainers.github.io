@@ -123,6 +123,7 @@ ol.chain small { color: var(--muted); font-size: 0.84rem; }
 
 /* ---- parts bar, section points, drop-downs ---- */
 section, .part { scroll-margin-top: 139px; }
+details.more[id] { scroll-margin-top: 139px; }
 nav.parts { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 40px; }
 .parts-in { max-width: 1060px; margin: 0 auto; padding: 8px 20px; display: flex; flex-direction: column; gap: 6px; }
 .tabs, .subs { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; }
@@ -256,7 +257,7 @@ nav.parts { top: 35px; }
     </div>
   </div>
   <p class="proj"><b>In the project.</b> 184 × 12 × 184 cubes for 100 nm and 184 × 12 × 276 for 150 nm: a box 999 Å long, 65 Å wide and 999 or 1,499 Å thick, holding 3,250,176 or 4,875,264 atoms. x runs along the crystal's [100] direction, y along [010], and the beam along [001]. Each atom is swapped for boron (p sides) or phosphorus (n side) with a chance of 2 %. <span class="src">Source: <code>params_json</code> in <code>experiments/realistic_cam3_tds/bench_cam3tds_nz184.npz</code> and <code>…nz276.npz</code>; the rule is <code>build_supercell</code> in the notebook.</span></p>
-  <details class="more"><summary>Why two junctions</summary><div class="inner">
+  <details class="more" id="repeat"><summary>Why two junctions</summary><div class="inner">
     <p>The beam calculation works on a box that repeats: what leaves on the right comes back in on the left. The cause is the way the wave is carried from one slice to the next: with a Fourier transform, which writes the wave as a sum of regular ripples. Every ripple fits into the box a whole number of times, so the calculation takes the box for one tile of a pattern that repeats without end. So the potential must be the same at both ends. One junction alone would leave a step of 1 V there, which the calculation would see as a second, infinitely sharp junction. With p, then n, then p, the potential goes up and comes back down. <span class="src">Source for the cause: abTEM's step between slices (<code>abtem/multislice.py</code>, <code>FresnelPropagator</code>); E. J. Kirkland, <i>Advanced Computing in Electron Microscopy</i>, 2nd edition (Springer, 2010; doi:10.1007/978-1-4419-6533-2), section 4.4 (p. 69).</span></p>
     <p>The second junction is not wasted. It is the same measurement in a mirror, and the two halves of the scan are averaged (<a class="xref" href="#fold">section 7</a>).</p>
   </div></details>
@@ -602,6 +603,7 @@ nav.parts { top: 35px; }
 <footer>
   <details class="more"><summary>Where it runs, and how long it takes</summary><div class="inner">
     <p>On the university's computing cluster, as one job with two tasks, one per thickness. Each task uses one graphics card with 80 GB of memory, 4 processor cores and 96 GB of main memory. The stored runs took 77 minutes (100 nm) and 115 minutes (150 nm), noisy copies included (<code>wall_s</code> in the two <code>.gen.meta.json</code> files).</p>
+    <p>abTEM does not work out the Fourier transforms that carry the wave from slice to slice (<a class="xref" href="#repeat">section 2</a>, “Why two junctions”) itself. It hands them to another library: CuPy when it runs on a graphics card, which is how the stored runs were made, and FFTW when it runs on a processor, unless it is set otherwise. <span class="src">Source: abTEM 1.0.9, <code>abtem/core/fft.py</code> (<code>_fft_dispatch</code>) and its settings file <code>abtem/core/abtem.yaml</code>, where FFTW is the default; <code>device: gpu</code> in the two <code>.gen.meta.json</code> files; the project's code sets only the device (<code>cluster/dpc_simulate.py</code>).</span></p>
     <p>The account, the queue, the folder and the e-mail address are placeholders in the job script (<code>&lt;ACCOUNT&gt;</code>, <code>&lt;GPU_PARTITION&gt;</code>, <code>&lt;REPO_PATH&gt;</code>, <code>&lt;EMAIL&gt;</code>) and are filled in privately.</p>
   </div></details>
   <div>Stored data: <code>examples/simulation_explainer/extract_data.py</code> reads the result files named in each panel. The numbers in the text are recomputed by a second route in <code>check_numbers.py</code>. Rebuild with <code>build.py</code>. Companion page: <a href="../network/index.html">Inside the DPC network</a>.</div>
