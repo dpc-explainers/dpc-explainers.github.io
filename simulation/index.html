@@ -122,7 +122,7 @@ ol.chain b { font-family: var(--display); font-weight: 500; font-size: 1.02rem; 
 ol.chain small { color: var(--muted); font-size: 0.84rem; }
 
 /* ---- parts bar, section points, drop-downs ---- */
-section, .part { scroll-margin-top: 104px; }
+section, .part { scroll-margin-top: 139px; }
 nav.parts { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 40px; }
 .parts-in { max-width: 1060px; margin: 0 auto; padding: 8px 20px; display: flex; flex-direction: column; gap: 6px; }
 .tabs, .subs { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; }
@@ -153,8 +153,25 @@ dl.gloss dt { font-weight: 600; } dl.gloss dd { margin: 0; color: var(--muted); 
 a.xref { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 a.xref:hover { color: var(--net); }
 </style>
+<style>
+/* links between the pages: added to this copy by build_site.py, not part of the page itself */
+.sitebar { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
+.sitebar-in { max-width: 1060px; height: 34px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center;
+              justify-content: space-between; gap: 16px; font-size: 0.84rem; }
+.sitebar a { color: var(--ink); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.sitebar a:hover, .sitebar a:focus-visible { color: var(--net); text-decoration: underline; }
+.sitebar i { font-style: normal; color: var(--net); }
+.sb-short { display: none; }
+@media (max-width: 560px) { .sb-long { display: none; } .sb-short { display: inline; } }
+@media print { .sitebar { display: none; } }
+nav.parts { top: 35px; }
+</style>
 </head>
 <body>
+<div class="sitebar"><div class="sitebar-in" role="navigation" aria-label="Pages of this site">
+  <a href="../index.html"><i>&larr;</i> Start page</a>
+  <a href="../network/index.html">Page 2: <span class="sb-long">Inside the DPC network</span><span class="sb-short">the network</span> <i>&rarr;</i></a>
+</div></div>
 <header class="top">
   <div class="kicker">From cluster/dpc_simulate.py and the forward-model notebook</div>
   <h1>How a scan is simulated</h1>
@@ -240,7 +257,7 @@ a.xref:hover { color: var(--net); }
   </div>
   <p class="proj"><b>In the project.</b> 184 × 12 × 184 cubes for 100 nm and 184 × 12 × 276 for 150 nm: a box 999 Å long, 65 Å wide and 999 or 1,499 Å thick, holding 3,250,176 or 4,875,264 atoms. x runs along the crystal's [100] direction, y along [010], and the beam along [001]. Each atom is swapped for boron (p sides) or phosphorus (n side) with a chance of 2 %. <span class="src">Source: <code>params_json</code> in <code>experiments/realistic_cam3_tds/bench_cam3tds_nz184.npz</code> and <code>…nz276.npz</code>; the rule is <code>build_supercell</code> in the notebook.</span></p>
   <details class="more"><summary>Why two junctions</summary><div class="inner">
-    <p>The beam calculation works on a box that repeats: what leaves on the right comes back in on the left. So the potential must be the same at both ends. One junction alone would leave a step of 1 V there, which the calculation would see as a second, infinitely sharp junction. With p, then n, then p, the potential goes up and comes back down.</p>
+    <p>The beam calculation works on a box that repeats: what leaves on the right comes back in on the left. The cause is the way the wave is carried from one slice to the next: with a Fourier transform, which writes the wave as a sum of regular ripples. Every ripple fits into the box a whole number of times, so the calculation takes the box for one tile of a pattern that repeats without end. So the potential must be the same at both ends. One junction alone would leave a step of 1 V there, which the calculation would see as a second, infinitely sharp junction. With p, then n, then p, the potential goes up and comes back down. <span class="src">Source for the cause: abTEM's step between slices (<code>abtem/multislice.py</code>, <code>FresnelPropagator</code>); E. J. Kirkland, <i>Advanced Computing in Electron Microscopy</i>, 2nd edition (Springer, 2010; doi:10.1007/978-1-4419-6533-2), section 4.4 (p. 69).</span></p>
     <p>The second junction is not wasted. It is the same measurement in a mirror, and the two halves of the scan are averaged (<a class="xref" href="#fold">section 7</a>).</p>
   </div></details>
   <details class="more"><summary>Why the box is narrow</summary><div class="inner">

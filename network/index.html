@@ -74,7 +74,7 @@ details.answer > p { margin: 6px 0 0; font-size: 0.95rem; }
 .srcline a { color: inherit; }
 table.sources td { vertical-align: top; font-size: 0.86rem; line-height: 1.45; overflow-wrap: anywhere; }
 table.sources td:nth-child(1) { min-width: 15rem; }
-table.sources tr { scroll-margin-top: 110px; }
+table.sources tr { scroll-margin-top: 145px; }
 table.sources tr:target td { background: color-mix(in srgb, var(--net) 8%, transparent); }
 table.settings td { vertical-align: top; font-size: 0.88rem; line-height: 1.45; }
 table.settings td:nth-child(3) { min-width: 17rem; }
@@ -145,7 +145,7 @@ footer { max-width: 1060px; margin: 0 auto; padding: 0 20px 60px; font-size: 0.8
 footer code { overflow-wrap: anywhere; }
 
 /* ---- parts bar, section points, drop-downs ---- */
-section, .part { scroll-margin-top: 104px; }
+section, .part { scroll-margin-top: 139px; }
 nav.parts { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); margin-bottom: 40px; }
 .parts-in { max-width: 1060px; margin: 0 auto; padding: 8px 20px; display: flex; flex-direction: column; gap: 6px; }
 .tabs, .subs { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; }
@@ -176,8 +176,25 @@ dl.gloss dt { font-weight: 600; } dl.gloss dd { margin: 0; color: var(--muted); 
 a.xref { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 a.xref:hover { color: var(--net); }
 </style>
+<style>
+/* links between the pages: added to this copy by build_site.py, not part of the page itself */
+.sitebar { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
+.sitebar-in { max-width: 1060px; height: 34px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center;
+              justify-content: space-between; gap: 16px; font-size: 0.84rem; }
+.sitebar a { color: var(--ink); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.sitebar a:hover, .sitebar a:focus-visible { color: var(--net); text-decoration: underline; }
+.sitebar i { font-style: normal; color: var(--net); }
+.sb-short { display: none; }
+@media (max-width: 560px) { .sb-long { display: none; } .sb-short { display: inline; } }
+@media print { .sitebar { display: none; } }
+nav.parts { top: 35px; }
+</style>
 </head>
 <body>
+<div class="sitebar"><div class="sitebar-in" role="navigation" aria-label="Pages of this site">
+  <a href="../index.html"><i>&larr;</i> Start page</a>
+  <a href="../simulation/index.html">Page 1: <span class="sb-long">How a scan is simulated</span><span class="sb-short">the simulation</span> <i>&rarr;</i></a>
+</div></div>
 <header class="top">
   <div class="kicker">From examples/walkthrough.ipynb, section 4d</div>
   <h1>Inside the network that reads a DPC scan</h1>
