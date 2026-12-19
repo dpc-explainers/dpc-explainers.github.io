@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulating a DPC scan and reading it with a network: two interactive explainers</title>
+<meta name="description" content="Two interactive pages: how an electron-microscope (DPC) scan of a silicon p-n junction is simulated, and how a neural network with the junction's equation built in turns the scan back into a field.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* the two pages' own colours and fonts */
+  --bg: #f3f4f6; --panel: #ffffff; --ink: #1f1f1f; --muted: #636b76; --line: #dcdfe5; --net: #2a78d6; --eq: #c4631a;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); }
+main { max-width: 760px; margin: 0 auto; padding: 56px 22px 72px; }
+.kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+h1 { font: 700 38px/1.15 var(--display); margin: 0 0 18px; text-wrap: balance; }
+p { margin: 0 0 16px; }
+.lede { font-size: 19px; }
+.cards { display: grid; gap: 16px; margin: 34px 0 30px; padding: 0; list-style: none; }
+.card { display: block; background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--net);
+        border-radius: 10px; padding: 22px 24px 20px; color: inherit; text-decoration: none; }
+.card.sim { border-left-color: var(--eq); }
+.card:hover, .card:focus-visible { border-color: var(--ink); outline: none; }
+.card .step { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.card h2 { font: 700 24px/1.2 var(--display); margin: 4px 0 8px; }
+.card p { margin: 0 0 10px; }
+.card .go { font-weight: 600; color: var(--net); }
+.note { color: var(--muted); font-size: 15.5px; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 8px; }
+@media (max-width: 520px) { h1 { font-size: 30px; } main { padding-top: 36px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Two interactive explainers</p>
+  <h1>Simulating a DPC scan, and reading it with a network</h1>
+  <p class="lede">In differential phase contrast (DPC), an electron beam is scanned across a sample and its small sideways
+  deflection is recorded at every position. Across a silicon p&ndash;n junction that deflection follows the junction's
+  electric field.</p>
+  <p>These two pages go through one project step by step: how such a scan is simulated, and how a small neural network
+  with the junction's equation built in turns the noisy scan back into a field. Each section has a panel you can run
+  yourself, and the longer explanations are folded away until you open them.</p>
+
+  <ul class="cards">
+    <li><a class="card sim" href="simulation/index.html">
+      <span class="step">Page 1</span>
+      <h2>How a scan is simulated</h2>
+      <p>From a block of silicon atoms to a noisy trace: the junction's potential, the probe, the beam's passage through
+      the sample, the detector, and what the dose does to the noise.</p>
+      <span class="go">Open the page &rarr;</span>
+    </a></li>
+    <li><a class="card" href="network/index.html">
+      <span class="step">Page 2</span>
+      <h2>Inside the DPC network</h2>
+      <p>How a neural network is built and trained, how the junction's equation is added to the training, and how the
+      result compares with conventional fits of the same scan.</p>
+      <span class="go">Open the page &rarr;</span>
+    </a></li>
+  </ul>
+
+  <p>Read them in either order: each links to the other where its own part of the story ends.</p>
+  <p class="note">Everything is computed in your browser, so nothing needs installing. The pages name scripts and a
+  notebook from the project's code repository, which is private for now.</p>
+</main>
+</body>
+</html>
