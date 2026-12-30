@@ -72,6 +72,21 @@ details.answer > summary { cursor: pointer; font-size: 0.85rem; color: var(--net
 details.answer > p { margin: 6px 0 0; font-size: 0.95rem; }
 .srcline { font-size: 0.8rem; color: var(--muted); margin: 0; }
 .srcline a { color: inherit; }
+
+/* what a panel is, the project's own values, and sources: the same rules as the companion page */
+.tag { font: 500 0.72rem var(--mono); letter-spacing: 0.03em; text-transform: uppercase; padding: 2px 7px; border-radius: 4px;
+  border: 1px solid var(--c); color: var(--c); white-space: nowrap; align-self: flex-start; }
+.tag.toy { --c: var(--eq); } .tag.stored { --c: var(--edge); } .tag.live2 { --c: var(--net); } .tag.draw { --c: var(--muted); }
+.what { font-size: 0.86rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; max-width: 78ch; margin: 0; }
+.proj { background: var(--wash); border-radius: 6px; padding: 10px 14px; font-size: 0.95rem; max-width: 78ch; }
+.src { color: var(--muted); font-size: 0.86rem; }
+.src a { color: inherit; }
+p.src { margin: 0; max-width: 78ch; }
+.proj > :first-child { margin-top: 0; } .proj > :last-child { margin-bottom: 0; }
+div.proj { margin: 1em 0; }
+.what code, .proj code, .src code { overflow-wrap: anywhere; }
+.what > span:not(.tag) { min-width: 0; }
+@media (max-width: 480px) { .tag { white-space: normal; } }
 table.sources td { vertical-align: top; font-size: 0.86rem; line-height: 1.45; overflow-wrap: anywhere; }
 table.sources td:nth-child(1) { min-width: 15rem; }
 table.sources tr { scroll-margin-top: 145px; }
@@ -214,6 +229,7 @@ nav.parts { top: 35px; }
     <li><b>+ 2</b><span>fitted beside them: junction position, field strength</span></li>
     <li><b>4,000</b><span>training steps</span></li>
   </ul>
+  <p class="what"><span>Every panel says what it is:</span><span class="tag stored">stored result</span><span class="tag live2">the project's method, run here</span><span class="tag live2">the project's equation, solved here</span><span class="tag live2">formula or rule, computed here</span><span class="tag toy">toy, computed here</span><span class="tag draw">drawing</span></p>
 <details class="more"><summary>Words used on this page</summary><div class="inner">
 <dl class="gloss"><div><dt>neuron</dt><dd>one small formula: a weight times the input, plus a bias, passed through the activation</dd></div><div><dt>weight</dt><dd>a number that multiplies an input; training adjusts it</dd></div><div><dt>bias</dt><dd>a number added before the activation; it slides the neuron's wave sideways</dd></div><div><dt>activation</dt><dd>the function that bends the result at the end of a neuron; here a sine</dd></div><div><dt>bandwidth (ω)</dt><dd>the factor inside the sine; it sets how fast a neuron's wave oscillates</dd></div><div><dt>loss</dt><dd>the one number that training makes small. The early sections call it the error; they are the same thing</dd></div><div><dt>gradient</dt><dd>how much the loss changes when one weight grows a little</dd></div><div><dt>backpropagation</dt><dd>the backward pass that finds every gradient at once</dd></div><div><dt>optimiser</dt><dd>the rule that turns gradients into changes of the weights; here Adam</dd></div><div><dt>collocation point</dt><dd>a position where the equation is checked; nothing is measured there</dd></div><div><dt>bulk</dt><dd>the semiconductor far from the junction, where there is no field. The page's “edges” term is what the project code calls the bulk term</dd></div><div><dt>position</dt><dd>where the junction sits on the scan: one of the two numbers fitted beside the weights, shown in nm from the true junction</dd></div><div><dt>strength</dt><dd>a factor on the field, the other fitted number; 1 means as strong as the told doping says</dd></div><div><dt>R²</dt><dd>the score of a reconstructed field against the true one, over the inner 40 nm of the scan. 1 is perfect, 0 is no better than a flat line at the average, and below 0 is worse than that</dd></div></dl>
 </div></details>
@@ -243,13 +259,15 @@ nav.parts { top: 35px; }
         <div><dt>scatter of the points, of the peak field</dt><dd id="y-rms">–</dd></div>
       </dl>
       <p class="note">Ten times fewer electrons make the scatter about three times larger (the square root of ten). With 12 or 4 positions the same electrons are shared among fewer points, so each point is cleaner, but there is nothing in between.</p>
+      <p class="what"><span class="tag stored">stored result</span><span>One noisy scan of the project's simulated junction: 100 nm of silicon, a 3 mrad camera, 250 positions 2 Å apart. The menu picks the dose and one of the 30 noisy scans stored at that dose (number 26, 28 or 4 of 0 to 29; with 12 and 4 positions, numbers 26 and 22), the ones the notebook suggests. The black line is the field the simulation was given. <code>dosed_com_mrad</code>, <code>masks</code> and <code>truth_E_VperA</code> in <code>experiments/realistic_cam3_tds/bench_cam3tds_nz184_dose&lt;D&gt;.npz</code>, copied into this page by <code>extract_scan.py</code>.</span></p>
     </div>
     <div class="figs">
       <figure><h3>One scan: field at each beam position (MV/cm)</h3><canvas id="y-cv"></canvas>
         <figcaption><span class="key" style="--c:var(--meas)"><i class="dot"></i>measured</span><span class="key" style="--c:var(--ink)"><i></i>the true field, which the fits never see</span><span>A few points may lie outside the frame.</span></figcaption></figure>
     </div>
   </div>
-  <p class="srcline">Source: <a href="#src-dpc">Müller-Caspary et al. 2017; Lazić et al. 2016</a> (the thin-sample relation between deflection and field).</p>
+  <p class="proj"><b>In the project.</b> Each dose has its own file: 30 noisy scans of the same junction, each stored with 4, 6, 12, 25, 62, 125, 188 or all 250 positions measured, at seven doses from 10,000 to 10,000,000 electrons. The sample is 999 Å thick. The camera's reading is turned into field × thickness with a calibration measured in simulation for this camera and thickness: a response factor of 0.970. <span class="src">Source: <code>masks</code>, <code>dosed_com_mrad</code> and <code>t_active_A</code> in <code>experiments/realistic_cam3_tds/bench_cam3tds_nz184_dose&lt;D&gt;.npz</code>; <code>R_dosed</code> in <code>experiments/realistic_cam3_tds/bench_cam3tds_nz184.response.json</code>.</span></p>
+  <p class="src">Source for the relation between deflection and field in a thin sample: <a href="#src-dpc">K. Müller-Caspary and others, <i>Ultramicroscopy</i> 178, 62–80 (2017), doi:10.1016/j.ultramic.2016.05.004; I. Lazić and others, <i>Ultramicroscopy</i> 160, 265–280 (2016), doi:10.1016/j.ultramic.2015.10.011</a>. At 100 nm the proportionality used here is the project's calibration, not a result of these papers.</p>
 </section>
 
 <section id="neuron">
@@ -266,6 +284,7 @@ nav.parts { top: 35px; }
       <div class="ctl"><label for="n-om">bandwidth ω <output id="n-om-o"></output></label><input type="range" id="n-om" min="0.25" max="12" step="0.25" value="2"></div>
       <div class="ctl"><label for="n-act">activation</label><select id="n-act"><option value="sin">sine (the notebook's)</option><option value="tanh">tanh</option><option value="relu">ReLU</option></select></div>
       <div class="live" id="n-live"></div>
+      <p class="what"><span class="tag toy">toy, computed here</span><span>One neuron with the weight, bias and bandwidth you set. No data and no training.</span></p>
     </div>
     <div class="figs">
       <figure><canvas id="n-cv"></canvas>
@@ -273,7 +292,8 @@ nav.parts { top: 35px; }
       <p class="note">Try ω = 12, the bandwidth of the June notebooks: the neuron completes several waves inside the scan. At ω = 2, the value used now, it manages less than one. A network of slow neurons can only draw slow curves, which is how the bandwidth controls smoothness.</p>
     </div>
   </div>
-  <p class="srcline">Source: <a href="#src-goodfellow">Goodfellow, Bengio and Courville, <i>Deep Learning</i></a>.</p>
+  <p class="proj"><b>In the project.</b> A whole layer of such neurons is the class <code>SineLayer</code>: sin( ω × ( weights × inputs + biases ) ). The notebook sets ω = 2 in every layer; the code's own default is 12. <span class="src">Source: <code>SineLayer</code> and <code>DEFAULT_CFG</code> (<code>omega_first</code>, <code>omega_hidden</code>) in <code>cluster/dpc_pipeline.py</code>; <code>BANDWIDTH</code> in the notebook's section 4d.</span></p>
+  <p class="src">Source: <a href="#src-goodfellow">I. Goodfellow, Y. Bengio and A. Courville, <i>Deep Learning</i> (MIT Press, 2016; free at www.deeplearningbook.org)</a>, chapter 6, “Deep Feedforward Networks”.</p>
 </section>
 
 <section id="layer">
@@ -288,6 +308,7 @@ nav.parts { top: 35px; }
       <div class="ctl"><label for="l-om">bandwidth ω <output id="l-om-o"></output></label><input type="range" id="l-om" min="0.5" max="12" step="0.5" value="4"></div>
       <div class="row"><button id="l-new" type="button">New random weights</button></div>
       <div class="tablewrap"><table id="l-table"></table></div>
+      <p class="what"><span class="tag toy">toy, computed here</span><span>Up to 8 neurons with random weights, added up. Nothing is trained, so the sum fits nothing.</span></p>
     </div>
     <div class="figs">
       <figure><canvas id="l-cv"></canvas>
@@ -295,7 +316,7 @@ nav.parts { top: 35px; }
       <p class="note">These weights are random, as they are before training. Training (<a class="xref" href="#training">section 4</a>) is the search for the weights whose sum goes through the measured points.</p>
     </div>
   </div>
-  <p class="srcline">Source: <a href="#src-goodfellow">Goodfellow, Bengio and Courville, <i>Deep Learning</i></a>.</p>
+  <p class="src">Source: <a href="#src-goodfellow">Goodfellow and others</a>, chapter 6.</p>
 </section>
 
 <section id="structure">
@@ -312,13 +333,15 @@ nav.parts { top: 35px; }
       <div class="ctl"><label for="s-x">beam position <output id="s-x-o"></output></label><input type="range" id="s-x" min="0" max="50" step="0.25" value="18"></div>
       <div class="row"><button id="s-nb" type="button">The notebook's network</button><button id="s-new" type="button">New random weights</button></div>
       <div class="tablewrap"><table id="s-table"></table></div>
+      <p class="what"><span class="tag toy">toy, computed here</span><span>A network of the size you set, with random starting weights drawn by the rule of <a class="xref" href="#init">section 0</a>. “The notebook's network” sets the size to 4 layers of 64; the weights stay random, not trained.</span></p>
     </div>
     <div class="figs">
       <figure><canvas id="s-cv" class="tall"></canvas>
         <figcaption><span class="key" style="--c:var(--net)"><i class="dot"></i>neuron output above 0</span><span class="key" style="--c:var(--eq)"><i class="dot"></i>below 0</span><span>Stronger colour: further from 0. Lines are weights, coloured the same way.</span></figcaption></figure>
     </div>
   </div>
-  <p class="srcline">Source: <a href="#src-goodfellow">Goodfellow, Bengio and Courville, <i>Deep Learning</i></a>.</p>
+  <p class="proj"><b>In the project.</b> The network is the class <code>PhiSIREN</code>: four layers of 64 sine neurons (<code>layers</code>, <code>hidden</code>) and one plain output neuron, 12,673 weights and biases in all. <span class="src">Source: <code>PhiSIREN</code> and <code>DEFAULT_CFG</code> in <code>cluster/dpc_pipeline.py</code>.</span></p>
+  <p class="src">Source: <a href="#src-goodfellow">Goodfellow and others</a>, chapter 6.</p>
 </section>
 
 <aside class="check"><h3>Check yourself</h3>
@@ -359,6 +382,8 @@ nav.parts { top: 35px; }
         <div><dt>R² of the field</dt><dd id="t-r2">–</dd></div>
         <div><dt>weights</dt><dd id="t-np">–</dd></div>
       </dl>
+      <p class="what"><span class="tag stored">stored result</span><span>The noisy scan chosen in the menu (250 positions) and the true field, from the stored files of <a class="xref" href="#measure">section 0</a>.</span></p>
+      <p class="what"><span class="tag toy">toy, computed here</span><span>A plain network whose output is the field itself, trained in your browser for 1,500 steps on the points alone. It is not the project's network without the equation: that one outputs the potential, is told where there is no field, has a term that pins the potential's level, and gets its bandwidth from held-out points.</span></p>
     </div>
     <div class="figs">
       <figure><canvas id="t-cv"></canvas>
@@ -368,7 +393,8 @@ nav.parts { top: 35px; }
       <p class="note">Set the bandwidth to 12 and train again. The error falls almost to zero and the score collapses: the network has enough fast neurons to pass through every noisy point. A low error on the points is not a good field. At 0.5 the network is too stiff to follow the noise and scores well, and choosing that value without seeing the truth is its own problem. The equation in <a class="xref" href="#pinn">section 12</a> removes the choice.</p>
     </div>
   </div>
-  <p class="srcline">Source: <a href="#src-goodfellow">Goodfellow, Bengio and Courville, <i>Deep Learning</i></a>.</p>
+  <p class="proj"><b>In the project.</b> The loop is the function <code>train_pinn</code>, 4,000 steps (<code>epochs</code>). Without the equation the same code runs with <code>'flat'</code> as its kind of physics, and the bandwidth is then chosen for each scan from points held out of the fit. <span class="src">Source: <code>train_pinn</code> in <code>cluster/dpc_pipeline.py</code>; the choice of bandwidth in <code>cluster/omega_select.py</code>.</span></p>
+  <p class="src">Source: <a href="#src-goodfellow">Goodfellow and others</a>, chapter 8, “Optimization for Training Deep Models”.</p>
 </section>
 
 <section id="backprop">
@@ -389,6 +415,7 @@ nav.parts { top: 35px; }
         <div><dt>update steps taken</dt><dd id="b-k">0</dd></div>
       </dl>
       <p class="note">Each update moves every weight by 0.1 × its gradient, against the sign of the gradient. Press the button a few times and watch the error fall.</p>
+      <p class="what"><span class="tag toy">toy, computed here</span><span>The smallest network that shows the method: one input, two neurons, one output, and one made-up point to match.</span></p>
     </div>
     <div class="figs">
       <div class="tablewrap"><table id="b-pass"></table></div>
@@ -397,14 +424,14 @@ nav.parts { top: 35px; }
     </div>
   </div>
   <div class="prose">
-    <p><b>In the project code</b> this is the line <code>total.backward()</code> in <code>train_pinn</code>. PyTorch records every operation of the forward pass and replays them backwards. The 12,673 gradients then go to the optimiser (Adam), which turns them into the update.</p>
+    <p class="proj"><b>In the project.</b> Backpropagation is one line, <code>total.backward()</code>. PyTorch records every operation of the forward pass and replays them backwards. The 12,673 gradients then go to the optimiser (Adam), which turns them into the update. <span class="src">Source: <code>train_pinn</code> in <code>cluster/dpc_pipeline.py</code>.</span></p>
 </div>
 <details class="more"><summary>What the equation adds to backpropagation</summary><div class="inner">
 <div class="prose">
     <p><b>What the equation adds.</b> In the physics-informed network (<a class="xref" href="#pinn">section 12</a>) the error also depends on the slope and the curvature of the output, not only on the output. So the backward pass hands back three numbers per neuron where this table has one: the effect on the error through the neuron's value, through its slope and through its curvature. The rule is the same. On this page that is the function <code>Net.backward</code>, written out by hand.</p>
 </div>
 </div></details>
-  <p class="srcline">Sources: <a href="#src-rumelhart">Rumelhart, Hinton and Williams 1986</a>; <a href="#src-goodfellow">Goodfellow, Bengio and Courville, <i>Deep Learning</i></a>; <a href="#src-pytorch">Paszke et al. 2019 (PyTorch)</a>.</p>
+  <p class="src">Sources: <a href="#src-rumelhart">D. E. Rumelhart, G. E. Hinton and R. J. Williams, <i>Nature</i> 323, 533–536 (1986), doi:10.1038/323533a0</a> (the whole paper); <a href="#src-goodfellow">Goodfellow and others</a>, chapter 6. For PyTorch: <a href="#src-pytorch">A. Paszke and others, “PyTorch: An Imperative Style, High-Performance Deep Learning Library”, <i>Advances in Neural Information Processing Systems</i> 32 (2019)</a>.</p>
 </section>
 
 <section id="adam">
@@ -439,6 +466,7 @@ nav.parts { top: 35px; }
         <div><dt>loss, Adam</dt><dd id="a-lad">–</dd></div>
       </dl>
       <p class="note">Raise the gradient-descent rate above 0.02 and it leaves the valley: across the valley its steps overshoot by more each time. Lower it and it is stable but slow along the valley. Adam's rate is a distance per step, so it can be chosen without knowing how steep anything is.</p>
+      <p class="what"><span class="tag toy">toy, computed here</span><span>A made-up loss with two numbers to adjust, 100 times steeper across than along. Both update rules are computed as written above. No network and no data.</span></p>
     </div>
     <div class="figs">
       <figure><canvas id="a-cv"></canvas>
@@ -450,12 +478,13 @@ nav.parts { top: 35px; }
   </div>
 <details class="more"><summary>What the project code does at each of the 4,000 steps</summary><div class="inner">
   <div class="prose">
-    <p><b>What the project code does at each of the 4,000 steps</b> (<code>train_pinn</code>):</p>
+    <div class="proj"><p><b>In the project</b>, at each of the 4,000 steps:</p>
     <ul class="try">
       <li><b>Clip.</b> If the gradients, taken together, are longer than 1, they are all scaled down to length 1. An occasional huge gradient then cannot swamp the running averages.</li>
       <li><b>Adam step.</b> With PyTorch's standard settings (0.9, 0.999, 10<sup>−8</sup>) and a rate of 0.0003.</li>
       <li><b>Lower the rate twice.</b> It is halved at step 2,000 and again at step 3,000, so the last quarter of the training settles with steps a quarter of the size.</li>
     </ul>
+    <p class="src">Source: <code>train_pinn</code> in <code>cluster/dpc_pipeline.py</code> (the clipping, the two optimisers, the halvings); <code>lr</code> and <code>lr_decay</code> in <code>DEFAULT_CFG</code>.</p></div>
   </div>
   <div class="bench">
     <div class="controls">
@@ -464,6 +493,7 @@ nav.parts { top: 35px; }
         <div><dt>the position, at the weights' rate</dt><dd id="a-pos1">–</dd></div>
         <div><dt>the position, at its own rate</dt><dd id="a-pos2">–</dd></div>
       </dl>
+      <p class="what"><span class="tag live2">formula or rule, computed here</span><span>The learning rates of the project's training at every step, computed from its settings: 0.0003 for the weights, halved at steps 2,000 and 3,000; 0.01 for the position and the strength, held for the first 1,000 steps. <code>train_pinn</code> and <code>DEFAULT_CFG</code> (<code>lr</code>, <code>lr_decay</code>, <code>phys_freeze_frac</code>) in <code>cluster/dpc_pipeline.py</code>; the 0.01 is <code>lr_phys</code> in the notebook's section 4d.</span></p>
     </div>
     <div class="figs">
       <figure><h3>The rate at every step of the notebook's training</h3><canvas id="a-cvR" class="short"></canvas>
@@ -477,7 +507,7 @@ nav.parts { top: 35px; }
   </div>
 </div></details>
   </div></details>
-  <p class="srcline">Sources: <a href="#src-kingma">Kingma and Ba 2015 (Adam)</a>; <a href="#src-goodfellow">Goodfellow, Bengio and Courville, <i>Deep Learning</i></a>; <a href="#src-pascanu">Pascanu, Mikolov and Bengio 2013</a> (where gradient clipping comes from).</p>
+  <p class="src">Sources: <a href="#src-kingma">D. P. Kingma and J. Ba, “Adam: A Method for Stochastic Optimization”, 3rd International Conference for Learning Representations (2015), arxiv.org/abs/1412.6980</a>, Algorithm 1; <a href="#src-goodfellow">Goodfellow and others</a>, chapter 8. Where clipping the gradient comes from: <a href="#src-pascanu">R. Pascanu, T. Mikolov and Y. Bengio, <i>Proceedings of the 30th International Conference on Machine Learning</i>, PMLR 28(3), 1310–1318 (2013)</a>.</p>
 </section>
 
 <section id="init">
@@ -529,6 +559,8 @@ nav.parts { top: 35px; }
         <div><dt>largest true field</dt><dd id="i-te">–</dd></div>
       </dl>
       <p class="note" id="i-msg"></p>
+      <p class="what"><span class="tag live2">formula or rule, computed here</span><span>Six untrained networks of the project's size (4 layers of 64), their weights drawn by the rule in the table above or by one of three altered rules. The rule is <code>SineLayer</code> in <code>cluster/dpc_pipeline.py</code>; where it comes from is given at the end of this section.</span></p>
+      <p class="what"><span class="tag stored">stored result</span><span>The true field, for scale: <code>truth_E_VperA</code> in the stored file of <a class="xref" href="#measure">section 0</a>.</span></p>
     </div>
     <div class="figs">
       <figure><h3>Spread of the number entering the sine, layer by layer</h3><canvas id="i-cv0" class="short"></canvas>
@@ -540,16 +572,18 @@ nav.parts { top: 35px; }
   </div>
 </div></details>
   <div class="prose">
-    <p><b>The seed.</b> A computer's random numbers come from a formula started at a number called the seed. The same seed gives the same 12,673 starting weights and, on the same machine, the same trained network. A different seed gives a different start and a slightly different result, so a result that depends on the seed is not a result. The project checked: the notebook's network was retrained from two more seeds on every scan of the main comparison.</p>
+    <p><b>The seed.</b> A computer's random numbers come from a formula started at a number called the seed. The same seed gives the same 12,673 starting weights and, on the same machine, the same trained network. A different seed gives a different start and a slightly different result, so a result that depends on the seed is not a result.</p>
+    <div class="proj"><p><b>In the project</b> this was checked: the network that finds the position and strength, trained from one start, was retrained from two more seeds on every scan of the main comparison.</p>
     <ul class="try">
-      <li>No verdict against least squares changed (24 cases of 24), and the dose needed moved by at most 5 %.</li>
+      <li>No verdict against least squares changed (24 cases of 24), and the dose needed moved by about 5 %.</li>
       <li>With 12 or more measured positions the median score moved by at most 0.011.</li>
       <li>With 4 positions at the lowest dose it moved by up to 0.13, and the seed used for the stored results was the best of the three. Scores from 4 positions at low dose should be read with that in mind.</li>
     </ul>
+    <p class="src">Source: <code>rules</code> (S1, S2) and <code>report</code> → <code>median_spread_by_positions</code> in <code>experiments/seed_check/verdicts.json</code>.</p></div>
     <p class="note">The starting guess for the position and strength is a different kind of start. It is two numbers with a physical meaning, not 12,673 without one, and <a class="xref" href="#pinn">section 12</a> lets you set it far off to see when training recovers.</p>
   </div>
   </div></details>
-  <p class="srcline">Source: <a href="#src-sitzmann">Sitzmann et al. 2020 (sine networks)</a>.</p>
+  <p class="src">Source: <a href="#src-sitzmann">V. Sitzmann, J. N. P. Martel, A. W. Bergman, D. B. Lindell and G. Wetzstein, “Implicit Neural Representations with Periodic Activation Functions”, <i>Advances in Neural Information Processing Systems</i> 33 (2020)</a>, section 3.2, and the code published with it (github.com/vsitzmann/siren, file <code>modules.py</code>).</p>
 </section>
 
 <aside class="check"><h3>Check yourself</h3>
@@ -573,6 +607,7 @@ nav.parts { top: 35px; }
       <div class="ctl"><label for="d-om">bandwidth ω <output id="d-om-o"></output></label><input type="range" id="d-om" min="0.5" max="8" step="0.5" value="3"></div>
       <div class="row"><button id="d-new" type="button">New random network</button></div>
       <p class="note">Choose ReLU. Its output is made of straight pieces, so the slope is a staircase and the curvature is zero everywhere. An equation written with d²φ/dx² would see nothing. A sine is smooth however often you take its slope, which is one reason the notebook uses it.</p>
+      <p class="what"><span class="tag toy">toy, computed here</span><span>A small untrained network (2 layers of 16) with random weights. The lines are this page's exact formulas for the slope and the curvature; the dots are differences of two nearby outputs.</span></p>
     </div>
     <div class="figs">
       <figure><canvas id="d-cv0" class="short"></canvas><figcaption><span class="key" style="--c:var(--net)"><i></i>network output (the potential φ)</span></figcaption></figure>
@@ -580,7 +615,8 @@ nav.parts { top: 35px; }
       <figure><canvas id="d-cv2" class="short"></canvas><figcaption><span class="key" style="--c:var(--edge)"><i></i>exact curvature d²φ/dx² (the charge, in the equation)</span></figcaption></figure>
     </div>
   </div>
-  <p class="srcline">Sources: <a href="#src-baydin">Baydin et al. 2018 (survey)</a>; <a href="#src-sitzmann">Sitzmann et al. 2020 (sine networks)</a>.</p>
+  <p class="proj"><b>In the project.</b> The slope is never written out by hand as it is on this page: the function <code>phi_E</code> asks PyTorch for it (<a class="xref" href="#autodiff">section 0</a>). <span class="src">Source: <code>phi_E</code> in <code>cluster/dpc_pipeline.py</code>.</span></p>
+  <p class="src">Sources: <a href="#src-baydin">A. G. Baydin, B. A. Pearlmutter, A. A. Radul and J. M. Siskind, “Automatic Differentiation in Machine Learning: a Survey”, <i>Journal of Machine Learning Research</i> 18(153), 1–43 (2018)</a> (the whole survey); <a href="#src-sitzmann">Sitzmann and others</a>, for networks of sines.</p>
 </section>
 
 <section id="autodiff">
@@ -619,6 +655,7 @@ nav.parts { top: 35px; }
         <div><dt>dφ/dx, two nearby outputs</dt><dd id="u-fd">–</dd></div>
       </dl>
       <p class="note">With w₁ = 0.8, b = 0.3, ω = 2, w₂ = 0.5 and S = 1.024 V.</p>
+      <p class="what"><span class="tag toy">toy, computed here</span><span>One neuron with fixed, made-up weights. Its output is multiplied by 1.024 V, the potential step of the project's junction.</span></p>
     </div>
     <div class="figs">
       <div class="tablewrap"><table id="u-table"></table></div>
@@ -642,6 +679,7 @@ nav.parts { top: 35px; }
     <li><b>The curvature</b>The same call applied to the field. It gives d²φ/dx², the left side of the equation.</li>
     <li><b>The gradient for training</b><code>total.backward()</code>. The loss contains the field and the curvature, so this pass differentiates through both of the passes above, with respect to every weight, the position and the strength.</li>
   </ol>
+  <p class="proj"><b>In the project.</b> The three passes above are the code as it runs at every step. <span class="src">Source: <code>phi_E</code> (the field), <code>pb_residual</code> (the curvature) and <code>train_pinn</code> (the gradient) in <code>cluster/dpc_pipeline.py</code>.</span></p>
   <div class="prose">
     <p>The weights are therefore reached through up to three derivatives of the activation. For a sine those are cosine, minus sine and minus cosine. (This page has no autograd. Its engine carries the value, slope and curvature forwards by formulas written out by hand, and its backward pass uses the sine's third slope. Those formulas had to be checked against finite differences, as <a class="xref" href="#differences">the note at the foot of the page</a> says; PyTorch needs no such check.)</p>
 </div>
@@ -659,6 +697,7 @@ nav.parts { top: 35px; }
         <div><dt>automatic differentiation</dt><dd>rounding only, about 10⁻¹⁶</dd></div>
       </dl>
       <p class="note">h is in units of half the scan. Too large and the curve bends between the two outputs. Too small and the difference of two nearly equal numbers is mostly rounding, divided by a tiny h (by h² for the curvature). The best the curvature can do is about 10⁻⁷, at one particular h that depends on the network. At h = 10⁻⁸ its error is larger than the curvature itself.</p>
+      <p class="what"><span class="tag toy">toy, computed here</span><span>An untrained network of the project's size with random weights. The exact values are this page's formulas; the estimates are differences of nearby outputs.</span></p>
     </div>
     <div class="figs">
       <figure><h3>Error of the finite-difference estimate, as a fraction of the largest value</h3><canvas id="u-cv"></canvas>
@@ -682,7 +721,7 @@ nav.parts { top: 35px; }
 </div>
 </div></details>
   </div></details>
-  <p class="srcline">Sources: <a href="#src-baydin">Baydin et al. 2018 (survey)</a>; <a href="#src-pytorch">Paszke et al. 2019 (PyTorch)</a>.</p>
+  <p class="src">Sources: <a href="#src-baydin">Baydin and others</a> (forwards and backwards passes, and how they differ from finite differences); <a href="#src-pytorch">Paszke and others</a> (PyTorch).</p>
 </section>
 
 <section id="sine">
@@ -700,6 +739,7 @@ nav.parts { top: 35px; }
         <div><dt>largest curvature</dt><dd id="w-s2">–</dd></div>
       </dl>
       <p class="note">The slope of a sine is another sine, shifted, and so is its curvature. Nothing dies away however far the input is from zero. Tanh flattens out, so its slope and curvature vanish for inputs beyond about ±3 and a neuron pushed out there stops learning. ReLU has no curvature anywhere.</p>
+      <p class="what"><span class="tag live2">formula or rule, computed here</span><span>The three activations and their exact first and second derivatives, from their formulas. No data.</span></p>
     </div>
     <div class="figs">
       <figure><canvas id="w-cv0"></canvas>
@@ -727,6 +767,8 @@ nav.parts { top: 35px; }
         <div><dt>width of the junction's field</dt><dd id="w-fw">–</dd></div>
       </dl>
       <p class="note">At 12 the starting waves are about as narrow as the junction's field. The network can draw the field easily, and it can draw noise of the same width just as easily. At 2 the starting waves are longer than the whole scan.</p>
+      <p class="what"><span class="tag live2">formula or rule, computed here</span><span>Six untrained networks of the project's size at the bandwidth you set, their weights drawn by the project's rule (<code>SineLayer</code> in <code>cluster/dpc_pipeline.py</code>; <a class="xref" href="#init">section 0</a>). The wavelength is the formula in the drop-down above.</span></p>
+      <p class="what"><span class="tag stored">stored result</span><span>The true field and its width at half its peak, for scale: <code>truth_E_VperA</code> in the stored file of <a class="xref" href="#measure">section 0</a>.</span></p>
     </div>
     <div class="figs">
       <figure><h3>Potential of six untrained networks (V)</h3><canvas id="w-cv1" class="short"></canvas></figure>
@@ -740,15 +782,16 @@ nav.parts { top: 35px; }
 </div>
 </div></details>
 <div class="prose">
-    <p><b>What the project measured.</b></p>
+    <div class="proj"><p><b>In the project</b> this was measured.</p>
     <ul class="try">
-      <li><b>Without the equation the bandwidth decides the result.</b> Under noise the best values are low, 0.06 to 0.25, and a high one fits the noise. <a class="xref" href="#training">Section 4</a> shows it: at 12 the network passes through every point.</li>
+      <li><b>Without the equation the bandwidth decides the result.</b> Under noise the best values are low: 0.06 to 0.25 with 12 or more measured positions, and up to 0.5 with only 4. A high one fits the noise. <a class="xref" href="#training">Section 4</a> shows it: at 12 the network passes through every point.</li>
       <li><b>With the equation it hardly matters.</b> For the notebook's network, which finds the position and strength itself, bandwidths from 0.25 to 6 score the same in all 24 cases tested. The equation supplies the smoothness that the bandwidth otherwise has to. <a class="xref" href="#pinn">Section 12</a> lets you try 0.5, 2 and 12.</li>
       <li><b>The number belongs to the scan.</b> ω is counted over half the scan, so the same ω means a longer wavelength on a longer scan. A value that works on this 50 nm scan has to be chosen again on another geometry. The code can take the bandwidth as a wavelength in ångström (<code>--ell</code>) for that reason.</li>
-      <li><b>The sine itself is not what makes the result.</b> Tanh, Gaussian, Fourier and wavelet networks scored the same once each was given its best bandwidth (an older set of scans). The sine is kept for its clean slopes and because its bandwidth is a single, readable number.</li>
+      <li><b>The sine itself is not what makes the result.</b> In two older sets of runs the kind of network changed little: without the equation, Gaussian, Fourier and wavelet networks scored about the same as the sine once each had its best bandwidth; with the equation, tanh, Gaussian and Fourier networks scored about the same as the sine. The sine is kept for its clean slopes and because its bandwidth is a single, readable number.</li>
     </ul>
+    <p class="src">Sources: with the equation, <code>rules</code> → <code>B1</code> in <code>experiments/free_junction_settings/verdicts.json</code>; without it, <code>omega_best</code> in <code>experiments/realistic_cam3_tds/network_summary_scalefix.json</code>; the bandwidth as a wavelength, <code>--ell</code> in <code>cluster/auto_dev.py</code>. The kinds of network: without the equation, <code>summary</code> in the <code>activation_summary_*.json</code> files of <code>experiments/test_clean/results_bandwidth/</code> and <code>experiments/test_clean/results_activation/</code>; with it, <code>R2_E</code> in <code>experiments/realistic_dose/results_activation/</code>.</p></div>
   </div>
-  <p class="srcline">Source: <a href="#src-sitzmann">Sitzmann et al. 2020 (sine networks)</a>.</p>
+  <p class="src">Source: <a href="#src-sitzmann">Sitzmann and others</a> (the sine network; section 3.2 for its starting weights).</p>
 </section>
 
 <aside class="check"><h3>Check yourself</h3>
@@ -800,6 +843,8 @@ nav.parts { top: 35px; }
         <div><dt>carriers at the junction, of the doping</dt><dd id="e-mid">–</dd></div>
       </dl>
       <p class="note" id="e-msg"></p>
+      <p class="what"><span class="tag live2">the project's equation, solved here</span><span>The equation of <code>pb_residual</code> in <code>cluster/dpc_pipeline.py</code>, solved on a fine grid in your browser for the doping you set (the same on both sides), with the project's constants. The dashed line is the textbook box (source at the end of this section).</span></p>
+      <p class="what"><span class="tag stored">stored result</span><span>At the project's doping only: the potential and field the simulation was given, <code>truth_phi_V</code> and <code>truth_E_VperA</code> in the stored file of <a class="xref" href="#measure">section 0</a>.</span></p>
     </div>
     <div class="figs">
       <figure><h3>Potential (V)</h3><canvas id="e-cv0" class="short"></canvas></figure>
@@ -825,7 +870,8 @@ nav.parts { top: 35px; }
     <p class="note">In this project the scans are simulated, and the true potential fed to the simulation was made with this same equation and these same constants. So the network's equation is exactly right for its data unless a test deliberately tells it a wrong doping or hides a defect. That is the right setting for checking a method, and it is the reason results on a real junction could differ.</p>
 </div>
 </div></details>
-  <p class="srcline">Sources: <a href="#src-sze">Sze and Lee, <i>Semiconductor Devices</i></a>; <a href="#src-griffiths">Griffiths, <i>Introduction to Electrodynamics</i></a>; <a href="#src-pierret">Pierret, <i>Semiconductor Device Fundamentals</i></a> (the Debye length).</p>
+  <p class="proj"><b>In the project.</b> Both sides of the junction are doped 4 × 10<sup>18</sup> per cm³ and the change from one side to the other is abrupt. The network's equation is the function <code>pb_residual</code>; the true curves were made by the simulation with the same equation and constants. <span class="src">Source: <code>N_A_junc</code>, <code>N_D_junc</code> and <code>DOPING_PROFILE</code> in <code>params_json</code> of the stored file of <a class="xref" href="#measure">section 0</a>; <code>pb_residual</code>, <code>EPS_SI</code> and <code>N_I_SI</code> in <code>cluster/dpc_pipeline.py</code>.</span></p>
+  <p class="src">Sources: <a href="#src-sze">S. M. Sze and M. K. Lee, <i>Semiconductor Devices: Physics and Technology</i>, 3rd edition (Wiley, 2012)</a>, sections 1.6.1 (p. 37: the carrier densities), 3.1 (p. 85: Poisson's equation and the built-in potential) and 3.2.1 (pp. 88–89: the box of charge, the field's triangle, the depletion width); <a href="#src-griffiths">D. J. Griffiths, <i>Introduction to Electrodynamics</i>, 3rd edition (Prentice Hall, 1999)</a>, sections 2.2.1 (p. 65) and 2.3.3 (p. 83); <a href="#src-pierret">R. F. Pierret, <i>Semiconductor Device Fundamentals</i> (Addison-Wesley, 1996)</a>, appendix B (pp. 750–751: the Debye length).</p>
 </section>
 
 <section id="pinn">
@@ -849,6 +895,7 @@ nav.parts { top: 35px; }
       </div>
       <div class="box" style="grid-column: 1 / -1"><b>One total error → backpropagation → update</b><small>Each weight is moved by whatever lowers the weighted sum. Two extra numbers are updated the same way: the <b style="display:inline">position</b> of the junction and the <b style="display:inline">strength</b> of the field (1 = as strong as the doping says). They stay fixed for the first quarter of the training while the network learns the points.</small></div>
     </div>
+      <p class="what"><span class="tag draw">drawing</span><span>The parts of the notebook's network and its three errors, with the weights and counts the project's code uses (<code>DEFAULT_CFG</code> in <code>cluster/dpc_pipeline.py</code>).</span></p>
   </div>
   <div class="prose">
     <p>The equation is checked between and beyond the measured points, so it tells the network what to do where there is no data and what not to do where the data is noisy. This is the notebook's equation, constants and scan, trained in your browser.</p>
@@ -872,6 +919,8 @@ nav.parts { top: 35px; }
         <div><dt>strength (true: 1)</dt><dd id="p-a">–</dd></div>
       </dl>
       <p class="note" id="p-msg"></p>
+      <p class="what"><span class="tag stored">stored result</span><span>The noisy scan chosen in the menu, with the true field and potential, from the stored files of <a class="xref" href="#measure">section 0</a>.</span></p>
+      <p class="what"><span class="tag live2">the project's method, run here</span><span>This page's rewrite of the network in <code>cluster/dpc_pipeline.py</code>, trained in your browser: the same layers, the same three errors, the same two fitted numbers. The quick size is 3 layers of 32, 1,500 steps, learning rate 0.001 and 150 collocation points; the second size is the project's. One training from the start you choose, where the project keeps the best of 10. The scores are examples from one scan, not the stored results.</span></p>
     </div>
     <div class="figs">
       <div class="figs two">
@@ -897,14 +946,15 @@ nav.parts { top: 35px; }
     </ul>
     <p class="note">The points' error stops falling well above zero, and that is correct: what is left is the noise, which the network should not fit.</p>
   </div>
-  <p class="srcline">Source: <a href="#src-raissi">Raissi, Perdikaris and Karniadakis 2019</a>.</p>
+  <p class="proj"><b>In the project.</b> The three weights are <code>w_data</code>, <code>w_pb</code> and <code>w_bulk</code>, the 300 positions are <code>n_colloc</code>, and the first quarter of the training is <code>phys_freeze_frac</code>. The network is asked to find the position and the strength with <code>pb_free</code>, and is trained from 10 starts: 6 positions spread over the scan, then 4 strengths at the best of them. The fit with the smallest final loss is kept. <span class="src">Source: <code>DEFAULT_CFG</code>, <code>losses</code> and <code>train_pinn</code> in <code>cluster/dpc_pipeline.py</code>; the starts are <code>multistart_fit</code> in <code>cluster/omega_select.py</code>, as the notebook's section 4d calls it.</span></p>
+  <p class="src">Source for the method: <a href="#src-raissi">M. Raissi, P. Perdikaris and G. E. Karniadakis, <i>Journal of Computational Physics</i> 378, 686–707 (2019), doi:10.1016/j.jcp.2018.10.045</a>: a network trained on the data and on an equation checked at collocation points.</p>
 </section>
 
 <section id="loss">
   <div class="head"><span class="num">13</span><h2>How the loss is built</h2></div>
   <p class="point"><b>The point.</b> The loss is three mismatches, each put in the same units, weighted and added into one number.</p>
   <div class="prose">
-    <p>The <b>loss</b> is the total error of <a class="xref" href="#pinn">section 12</a>: the one number that training makes small. Whatever the network is supposed to do has to be written into it, because backpropagation (<a class="xref" href="#backprop">section 5</a>) only ever asks how to lower this number. In the project code it is the function <code>losses</code> in <code>cluster/dpc_pipeline.py</code>. It is built in four moves.</p>
+    <p>The <b>loss</b> is the total error of <a class="xref" href="#pinn">section 12</a>: the one number that training makes small. Whatever the network is supposed to do has to be written into it, because backpropagation (<a class="xref" href="#backprop">section 5</a>) only ever asks how to lower this number. It is built in four moves.</p>
   </div>
 <details class="more"><summary>The four moves, step by step</summary><div class="inner">
   <ol class="loop">
@@ -940,6 +990,8 @@ nav.parts { top: 35px; }
       </dl>
       <div class="row"><button class="go trainhere" type="button">Train it here</button></div>
       <p class="note" id="o-msg"></p>
+      <p class="what"><span class="tag stored">stored result</span><span>The noisy scan chosen in <a class="xref" href="#pinn">section 0</a>, from the stored files of <a class="xref" href="#measure">section 0</a>.</span></p>
+      <p class="what"><span class="tag live2">the project's method, run here</span><span>The network of <a class="xref" href="#pinn">section 0</a> as it stands now, its loss split into the three terms by this page's rewrite of <code>losses</code> in <code>cluster/dpc_pipeline.py</code>. An example from one training of one scan.</span></p>
     </div>
     <div class="figs">
       <figure><h3>The points: (prediction − measured) ÷ scale</h3><canvas id="o-cv0" class="short"></canvas></figure>
@@ -956,7 +1008,8 @@ nav.parts { top: 35px; }
     <p class="note">The potential's level needs no term of its own, because the equation fixes it (<a class="xref" href="#potential">section 16</a>). The networks without the equation get a fourth term in the project code that holds the potential at zero at the left end.</p>
 </div>
 </div></details>
-  <p class="srcline">Source: <a href="#src-raissi">Raissi, Perdikaris and Karniadakis 2019</a>.</p>
+  <p class="proj"><b>In the project.</b> The loss is the function <code>losses</code>. The scale is set once for each scan file, with the setting <code>loss_scale</code> at <code>'told'</code>: the peak of the field the told doping gives, times the thickness. <span class="src">Source: <code>losses</code> and <code>Benchmark</code> (<code>y_scale</code>) in <code>cluster/dpc_pipeline.py</code>; <code>pb_template</code> in <code>cluster/classical_baseline.py</code>.</span></p>
+  <p class="src">Source: <a href="#src-raissi">Raissi and others</a> (a loss with a term for the data and a term for the equation). The scale, the strength squared and the edges term are the project's own.</p>
 </section>
 
 <section id="colloc">
@@ -980,7 +1033,7 @@ nav.parts { top: 35px; }
 </div>
 <details class="more"><summary>What the project code does with them</summary><div class="inner">
 <div class="prose">
-    <p><b>What the project code does</b> (<code>x_col</code> in <code>cluster/dpc_pipeline.py</code>):</p>
+    <div class="proj"><p><b>In the project:</b></p>
     <ul class="try">
       <li><b>300 points, evenly spaced over the scan.</b> One every 0.17 nm on this 50 nm scan. They do not depend on which positions were measured.</li>
       <li><b>Fixed.</b> The same 300 at every training step. Many physics-informed networks draw new random points at each step instead; with points this dense there is nothing to gain from that here.</li>
@@ -989,6 +1042,7 @@ nav.parts { top: 35px; }
       <li><b>They move with the fitted position.</b> The points live in the network's own coordinates. The fitted position slides the whole solution along the scan, and the points with it, so the equation's junction and the fitted junction never separate.</li>
       <li><b>Their number does not change the balance.</b> The equation's term is an average, so 300 points weigh the same as 30 (<a class="xref" href="#loss">section 13</a>). The number sets only how finely the equation is checked, and the cost: every point needs the curvature, which takes more arithmetic than a measured point.</li>
     </ul>
+    <p class="src">Source: <code>x_col</code> and <code>bulk_col</code> in <code>Benchmark</code>, <code>n_colloc</code> in <code>DEFAULT_CFG</code>, and <code>attach_free_pb</code> (the fitted position), all in <code>cluster/dpc_pipeline.py</code>.</p></div>
 </div>
 </div></details>
 <div class="prose">
@@ -1010,6 +1064,8 @@ nav.parts { top: 35px; }
         <div><dt>equation's error everywhere</dt><dd id="k-all">–</dd></div>
       </dl>
       <p class="note">The loss only ever sees the error at the points. "Everywhere" is the same error measured at 1,000 positions after the fact. When the two agree, there are enough points.</p>
+      <p class="what"><span class="tag stored">stored result</span><span>The noisy scan chosen in the menu and the true field, from the stored files of <a class="xref" href="#measure">section 0</a>.</span></p>
+      <p class="what"><span class="tag live2">the project's method, run here</span><span>This page's rewrite of the network in <code>cluster/dpc_pipeline.py</code>, trained in your browser at the quick size (3 layers of 32, 1,500 steps, learning rate 0.001, 150 collocation points) from one start. The project's has 4 layers of 64, takes 4,000 steps and keeps the best of 10 starts. The scores are examples from one scan, not the stored results. The number of collocation points is the one you set; “everywhere” is measured at 1,000 positions.</span></p>
     </div>
     <div class="figs">
       <figure><h3>Field (MV/cm)</h3><canvas id="k-cv0"></canvas>
@@ -1027,14 +1083,14 @@ nav.parts { top: 35px; }
 <div class="prose">
     <p class="note">The points cover the scan and nothing beyond it. The equation says nothing about the sample outside the measured range, and the network's curve there means nothing.</p>
   </div>
-  <p class="srcline">Source: <a href="#src-raissi">Raissi, Perdikaris and Karniadakis 2019</a>.</p>
+  <p class="src">Source: <a href="#src-raissi">Raissi and others</a> (an equation checked at collocation points).</p>
 </section>
 
 <section id="edges">
   <div class="head"><span class="num">15</span><h2>The edges term and the bulk condition</h2></div>
   <p class="point"><b>The point.</b> Far from the junction there should be no field. The edges term says so, provided the scan reaches that far.</p>
   <div class="prose">
-    <p>The third part of the loss is the one this page calls <b>the edges</b>. In the project code it is the <b>bulk term</b> (<code>L_bulk</code>, weight <code>w_bulk</code>). The <b>bulk</b> is the semiconductor far from the junction, where the carriers cancel the dopants (<a class="xref" href="#pb">section 11</a>). No net charge means no field. The term writes that down:</p>
+    <p>The third part of the loss is the one this page calls <b>the edges</b>. In the project code it is called the <b>bulk term</b>. The <b>bulk</b> is the semiconductor far from the junction, where the carriers cancel the dopants (<a class="xref" href="#pb">section 11</a>). No net charge means no field. The term writes that down:</p>
     <div class="live">edges = strength² × mean[ ( E × thickness ÷ scale )² ]  over the collocation points far from the junction &nbsp;&nbsp;·&nbsp;&nbsp; weight 0.1</div>
     <p>It is the field itself, squared and averaged: any field at all in the bulk is counted as error. Multiplying by the thickness and dividing by the scale puts it in the same units as the points' term, a fraction of the peak signal (<a class="xref" href="#loss">section 13</a>).</p>
 </div>
@@ -1061,6 +1117,8 @@ nav.parts { top: 35px; }
         <div><dt>measured positions in the bulk</dt><dd id="x-m">–</dd></div>
       </dl>
       <p class="note" id="x-msg"></p>
+      <p class="what"><span class="tag live2">the project's equation, solved here</span><span>The equation solved here for the doping you set. The window is the code's rule, half the depletion width plus 3 Debye lengths, and the 300 collocation points are the code's (<code>Benchmark</code> in <code>cluster/dpc_pipeline.py</code>).</span></p>
+      <p class="what"><span class="tag stored">stored result</span><span>The 250 positions of the scan and the junction's place on it: <code>x_A</code> in the stored file of <a class="xref" href="#measure">section 0</a>.</span></p>
     </div>
     <div class="figs">
       <figure><h3>Field of the junction (MV/cm) on the 50 nm scan</h3><canvas id="x-cv"></canvas>
@@ -1101,7 +1159,8 @@ nav.parts { top: 35px; }
     <p class="note">The weight of 0.1 is the notebook's. <a class="xref" href="#pinn">Section 12</a> lets you set it to 0 or 1. At 1 the field left in the bulk drops further (from 14 % to 3 % of the peak, root mean square, on the 250-position scan) and the score does not change.</p>
 </div>
 </div></details>
-  <p class="srcline">Source: <a href="#src-pierret">Pierret, <i>Semiconductor Device Fundamentals</i></a> (the Debye length).</p>
+  <p class="proj"><b>In the project.</b> The term is <code>L_bulk</code> with the weight <code>w_bulk</code>, and the points it looks at are <code>bulk_col</code>. The smoother and the networks without the equation use the same rule for their window. <span class="src">Source: <code>losses</code> and <code>Benchmark</code> in <code>cluster/dpc_pipeline.py</code>; <code>bulk_mask</code> in <code>cluster/classical_baseline.py</code>.</span></p>
+  <p class="src">Source: <a href="#src-pierret">Pierret</a>, appendix B, pp. 750–751 (the Debye length). The term itself is the project's own.</p>
 </section>
 
 <section id="potential">
@@ -1133,6 +1192,8 @@ nav.parts { top: 35px; }
         <div><dt>strength × 1.024 V</dt><dd id="v-astep">–</dd></div>
       </dl>
       <p class="note" id="v-msg"></p>
+      <p class="what"><span class="tag stored">stored result</span><span>The measured points of the scan chosen in <a class="xref" href="#pinn">section 0</a> (added up from the left for the grey line) and the true potential, <code>truth_phi_V</code>, from the stored files of <a class="xref" href="#measure">section 0</a>.</span></p>
+      <p class="what"><span class="tag live2">the project's method, run here</span><span>The network of <a class="xref" href="#pinn">section 0</a> as it stands now. The shift is applied by hand to its output, and the two errors are recomputed by this page's rewrite of the loss.</span></p>
     </div>
     <div class="figs">
       <figure><h3>Potential (V), as the network gives it</h3><canvas id="v-cvP"></canvas>
@@ -1149,6 +1210,7 @@ nav.parts { top: 35px; }
 <div class="prose">
     <p><b>What this means for the potential step.</b> With the equation, the step is mostly set by the doping the network is told and the strength it fits, so it is not an independent measurement of the built-in potential. Without the equation (weight 0 in <a class="xref" href="#pinn">section 12</a>) nothing fixes the level, and the two sides of the equation above no longer agree. The project code then pins the potential at the left end of the scan to zero; this page leaves it free.</p>
   </div>
+  <p class="proj"><b>In the project.</b> The number the output is multiplied by is <code>phi_scale</code>. The term that pins the level for the networks without the equation is <code>L_anchor</code>, with weight 1 (<code>w_anchor</code>): the mean square of the potential at the first three positions, divided by the built-in potential squared. <span class="src">Source: <code>PhiSIREN</code> and <code>losses</code> in <code>cluster/dpc_pipeline.py</code>.</span></p>
 </section>
 
 <section id="wrong">
@@ -1172,6 +1234,8 @@ nav.parts { top: 35px; }
         <div><dt>depletion width it is told</dt><dd id="r-w">–</dd></div>
       </dl>
       <p class="note" id="r-msg"></p>
+      <p class="what"><span class="tag stored">stored result</span><span>The noisy scan chosen in the menu and the true field, from the stored files of <a class="xref" href="#measure">section 0</a>. The smoother's curve and score were computed with the project's own code (<code>fit_smoother2</code> in <code>cluster/classical_baseline.py</code>) when this page's data file was made. It is told no doping, so it is the same at every setting.</span></p>
+      <p class="what"><span class="tag live2">the project's method, run here</span><span>The quick network of <a class="xref" href="#pinn">section 0</a> (3 layers of 32, 1,500 steps, one start) and this page's least squares, both told the doping you choose. Everything they take from the doping is recomputed here by solving the equation for it. One training of one scan; the project's stored result is in the box below.</span></p>
     </div>
     <div class="figs">
       <figure><h3>Field (MV/cm)</h3><canvas id="r-cv"></canvas>
@@ -1182,12 +1246,13 @@ nav.parts { top: 35px; }
   </div>
   <div class="prose">
     <p><b>Why the network copes better than least squares.</b> Twice the doping means a junction that is narrower and has a higher peak. Least squares can only make that wrong shape weaker and move it. The network's equation is a soft constraint, with weight 0.1, so the measured points can also pull its field away from the wrong shape. Both fits lower the strength to make up for the higher peak (to about 0.8 when told twice the doping). The credit belongs to the soft constraint, not to the network: in the project, a plain grid of numbers fitted with the same penalty tolerates a wrong doping just as well.</p>
-    <p><b>What the project measured</b>, on scans far more precise than the ones on this page (250 positions, or 500,000 electrons at each position), with nothing taken from the truth:</p>
+    <div class="proj"><p><b>In the project</b> this was measured on scans far more precise than the ones on this page (250 positions, or 500,000 electrons at each position), with nothing taken from the truth:</p>
     <ul class="try">
       <li><b>Against least squares told the same wrong doping, the network is higher</b> in 12 of 16 cases, by 0.053 to 0.061. Told twice the doping it scores 0.94 to 0.95 against 0.89.</li>
       <li><b>Against the smoother it is never higher.</b> The smoother is told no doping and scores 0.96 to 1.00 on those scans, against the network's 0.94 to 0.96, in all 12 of those cases.</li>
       <li><b>Within a factor of 1.2 of the true doping it hardly matters</b>: the network and least squares tie in 135 of 136 usable cases.</li>
     </ul>
+    <p class="src">Sources: the network and least squares, <code>part_b</code> in <code>experiments/blind_wrong_model/verdicts.json</code>. The smoother's scores (<code>cells</code> → <code>smoother</code>) and the count within a factor of 1.2 (<code>rules</code> → <code>N1</code>) are in <code>experiments/fixed_per_position/wrong_doping_network_verdicts.json</code>, from an earlier run whose network had one start. The grid of numbers: <code>experiments/wrong_inputs/summary.json</code>, measured with an older network that was told the position and the strength.</p></div>
     <p>So the sentence to keep is: told a wrong doping, the network beats least squares told the same, never the smoother. A wrong doping does not give the network a use of its own. If the doping is badly known, the fit to trust is the one that is not told it.</p>
   </div>
   <details class="more"><summary>What this page's quick network gives, and where it differs from the stored result</summary><div class="inner">
@@ -1220,19 +1285,20 @@ nav.parts { top: 35px; }
   <div class="tablewrap"><table id="g-table" class="settings">
     <thead><tr><th>setting</th><th>value in the notebook</th><th>does it matter?</th><th>on this page</th><th>where it was tested</th></tr></thead>
     <tbody>
-      <tr data-m><td><b>Weight of the equation</b></td><td>0.1</td><td><b>Yes.</b> At 0.1 the network needs up to 1.6 times the electrons of least squares at low dose. At 1 that gap closes with 12 or more positions, but with 4 positions 16 to 29 of 240 fits fail (5 at 0.1). At 3 or more the fitted field is too weak. The paper keeps 0.1.</td><td><a class="xref" href="#pinn">section 0</a>, <a class="xref" href="#loss">section 0</a></td><td><code>experiments/free_junction_settings/</code></td></tr>
-      <tr><td><b>Bandwidth</b></td><td>2</td><td><b>With the equation: no.</b> 0.25 to 6 score the same in all 24 cases. <b>Without the equation: yes.</b> Under noise the best is low, 0.06 to 0.25.</td><td><a class="xref" href="#sine">section 0</a></td><td><code>experiments/free_junction_settings/</code>; without the equation, the project's notes on fitting</td></tr>
+      <tr data-m><td><b>Weight of the equation</b></td><td>0.1</td><td><b>Yes.</b> At 0.1 the network needs up to 1.6 times the electrons of least squares at low dose. At 1 that gap closes with 12 or more positions, but with 4 positions 16 to 29 of 240 fits fail (5 at 0.1). At 3 or more the fitted field is too weak. The project keeps 0.1.</td><td><a class="xref" href="#pinn">section 0</a>, <a class="xref" href="#loss">section 0</a></td><td><code>experiments/free_junction_settings/</code></td></tr>
+      <tr><td><b>Bandwidth</b></td><td>2</td><td><b>With the equation: no.</b> 0.25 to 6 score the same in all 24 cases. <b>Without the equation: yes.</b> Under noise the best is low: 0.06 to 0.25 with 12 or more positions, up to 0.5 with 4.</td><td><a class="xref" href="#sine">section 0</a></td><td><code>experiments/free_junction_settings/</code>; without the equation, <code>experiments/realistic_cam3_tds/network_summary_scalefix.json</code></td></tr>
       <tr><td><b>Training steps</b></td><td>4,000</td><td><b>With the equation: no.</b> 1,000 to 16,000 steps stay within 0.03. <b>Without the equation: yes</b>, and a lower bandwidth cannot be replaced by fewer steps.</td><td><a class="xref" href="#training">section 0</a></td><td><code>experiments/free_junction_settings/</code>, <code>experiments/training_length/</code></td></tr>
-      <tr><td><b>Number of starts</b></td><td>10 spread over the scan (<code>NETWORK_STARTS</code>); 1 near the truth in the paper's main table</td><td><b>No.</b> The 10 blind starts tie the single start in 24 of 24 cases and need about the same electrons (2.5 × 10⁵ against 2.7 × 10⁵ at 100 nm).</td><td><a class="xref" href="#pinn">section 0</a></td><td><code>experiments/truth_free_network/</code></td></tr>
+      <tr><td><b>Number of starts</b></td><td>10 spread over the scan (<code>NETWORK_STARTS</code>); 1 near the truth in the project's main comparison</td><td><b>No.</b> The 10 blind starts tie the single start in 24 of 24 cases and need about the same electrons (2.5 × 10⁵ against 2.7 × 10⁵ at 100 nm).</td><td><a class="xref" href="#pinn">section 0</a></td><td><code>experiments/truth_free_network/</code></td></tr>
       <tr><td><b>The seed (the random starting weights)</b></td><td>the code's default, 0</td><td><b>No</b> from 12 positions up: two more seeds move every median by at most 0.011 and change no verdict. With 4 positions at 100,000 electrons the medians differ by up to 0.13.</td><td><a class="xref" href="#init">section 0</a></td><td><code>experiments/seed_check/</code></td></tr>
-      <tr><td><b>Where the loss scale comes from</b></td><td>the doping the fit is told</td><td><b>With the right doping: hardly.</b> Taken from the noise-free scan instead, it is 0.974 of this value. <b>Told twice the doping: little on precise scans, more where the points are few and noisy.</b> The scale from the told doping scores lower by at most 0.024 on precise scans, and higher by 0.125 and 0.154 with 12 positions at 12,000 electrons each.</td><td><a class="xref" href="#loss">section 0</a></td><td><code>experiments/referee_checks/</code>, <code>experiments/blind_wrong_model/</code></td></tr>
-      <tr><td><b>Kind of activation</b></td><td>sine</td><td><b>No</b>, once each kind (sine, tanh, Gaussian, Fourier, wavelet) has its best bandwidth. Tested on older files, so use it only to compare the kinds.</td><td><a class="xref" href="#sine">section 0</a></td><td>the project's notes for the paper</td></tr>
+      <tr><td><b>Where the loss scale comes from</b></td><td>the doping the fit is told</td><td><b>With the right doping: hardly.</b> Taken from the noise-free scan instead, it is 0.97 of this value. <b>Told twice the doping: little on precise scans, more where the points are few and noisy.</b> The scale from the told doping scores lower by at most 0.024 on precise scans, and higher by 0.125 and 0.154 with 12 positions at 12,000 electrons each.</td><td><a class="xref" href="#loss">section 0</a></td><td><code>experiments/referee_checks/</code>, <code>experiments/blind_wrong_model/</code></td></tr>
+      <tr><td><b>Kind of activation</b></td><td>sine</td><td><b>Little.</b> Without the equation, Gaussian, Fourier and wavelet score about the same as the sine once each has its best bandwidth; with it, tanh, Gaussian and Fourier do. Tested on older files, so use it only to compare the kinds.</td><td><a class="xref" href="#sine">section 0</a></td><td><code>experiments/test_clean/results_bandwidth/</code>, <code>experiments/test_clean/results_activation/</code>, <code>experiments/realistic_dose/results_activation/</code></td></tr>
       <tr><td><b>Weight of the edges term</b></td><td>0.1</td><td><b>With every position measured: no</b> (0.96 at 0.1 and at 1). <b>With 4 positions the term itself matters</b> (0.98 with it, 0.71 without).</td><td><a class="xref" href="#edges">section 0</a></td><td>on this page, one training of one scan</td></tr>
       <tr><td><b>Number of collocation points</b></td><td>300</td><td><b>No, above about 16.</b> With 16 or 300 points the score is 0.98. With 4 or 8 the equation fails between the points.</td><td><a class="xref" href="#colloc">section 0</a></td><td>on this page, one training of one scan</td></tr>
       <tr><td><b>Network size</b></td><td>4 layers of 64 neurons</td><td>not tested</td><td><a class="xref" href="#structure">section 0</a></td><td>not tested</td></tr>
       <tr><td><b>Learning rate and its two halvings</b></td><td>0.0003, halved at steps 2,000 and 3,000</td><td>not tested</td><td><a class="xref" href="#adam">section 0</a></td><td>not tested</td></tr>
     </tbody>
   </table></div>
+  <p class="src">Sources, by row: <code>rules</code> → <code>W1</code>, <code>B1</code> and <code>T1</code> in <code>experiments/free_junction_settings/verdicts.json</code>; <code>omega_best</code> in <code>experiments/realistic_cam3_tds/network_summary_scalefix.json</code>; <code>rules</code> → <code>T2</code> in <code>experiments/training_length/summary.json</code>; <code>crossings</code> in <code>experiments/truth_free_network/verdicts.json</code>; <code>experiments/seed_check/verdicts.json</code>; <code>rows</code> → <code>ratio</code> in <code>experiments/referee_checks/truth_leaks.json</code> and <code>part_b</code> in <code>experiments/blind_wrong_model/verdicts.json</code>. The values in the notebook are <code>DEFAULT_CFG</code> in <code>cluster/dpc_pipeline.py</code> and the notebook's sections 1 and 4d.</p>
   <p class="note">Scores are R² of the field. "Not tested" means neither the project nor this page has a test to quote, not that the setting is safe to change.</p>
 </section>
 
@@ -1260,6 +1326,8 @@ nav.parts { top: 35px; }
       <div class="row"><button id="z-reset" type="button">Reset</button></div>
       <dl class="read"><div><dt>R² of this field</dt><dd id="z-r2">–</dd></div></dl>
       <p class="note" id="z-msg"></p>
+      <p class="what"><span class="tag stored">stored result</span><span>The true field, <code>truth_E_VperA</code>, and the scored region, <code>interior</code>, from the stored file of <a class="xref" href="#measure">section 0</a>.</span></p>
+      <p class="what"><span class="tag toy">toy, computed here</span><span>The field being scored is not a fit. It is the true field moved, scaled and rippled by the sliders.</span></p>
     </div>
     <div class="figs">
       <figure><h3>Field (MV/cm)</h3><canvas id="z-cv"></canvas>
@@ -1279,6 +1347,7 @@ nav.parts { top: 35px; }
       <figure><h3>Median score of 30 scans at each dose (stored results: 100 nm, every position measured)</h3><canvas id="z-cvD"></canvas>
         <figcaption><span class="key" style="--c:var(--eq)"><i></i>least squares with known doping</span><span class="key" style="--c:var(--net)"><i></i>network with the equation</span><span class="key" style="--c:var(--edge)"><i></i>Gaussian process</span><span class="key" style="--c:var(--meas)"><i></i>smoother</span><span>The line at 0.8 is the mark. Where a curve crosses it is that fit's "electrons needed". Scores below −0.5 are drawn at −0.5. The network was run from 100,000 to 3,000,000 electrons.</span></figcaption></figure>
     </div>
+      <p class="what"><span class="tag stored">stored result</span><span>Medians of 30 noisy scans at each dose, 100 nm, 250 positions. Smoother and Gaussian process: <code>medians</code> in <code>experiments/realistic_cam3_tds/gp_summary.json</code>. Least squares from 15 starts: <code>ls_fair</code> under <code>cells</code> in <code>experiments/realistic_cam3_tds/fair_start.json</code>. Network from 10 starts: <code>cells</code> in <code>experiments/truth_free_network/default_summary.json</code>.</span></p>
   </div>
   <div class="prose">
     <p><b>When one fit counts as better than another.</b> The two fits are run on the same 30 scans, so they can be compared scan by scan. The project's rule, fixed before the results:</p>
@@ -1291,7 +1360,7 @@ nav.parts { top: 35px; }
   <details class="more"><summary>A tie is not yet "the same": the stricter reading</summary><div class="inner">
   <div class="prose">
     <p>A tie only says that neither fit won by the rule. To say two fits are <b>equivalent</b> the project asks for more: the range in which the typical scan-by-scan difference lies, with 90 % confidence, must fall inside ±0.05. That margin was chosen after the medians had been seen, which the project states with the result.</p>
-    <p>Read this way, over the 24 cases of the main comparison (two thicknesses, three numbers of positions, four doses), the network started near the truth (the one in the paper's main table; the chart above shows the network from 10 starts) and least squares are equivalent in 18. The network is behind in 4, all at 100,000 electrons, by 0.08 to 0.14. It is ahead in none.</p>
+    <p>Read this way, over the 24 cases of the main comparison (two thicknesses, three numbers of positions, four doses), the network started near the truth (the one in the project's main comparison; the chart above shows the network from 10 starts) and least squares are equivalent in 18. The network is behind in 4, all at 100,000 electrons, by 0.08 to 0.14. It is ahead in none.</p>
   </div>
   </div></details>
   <details class="more"><summary>How sure the "electrons needed" are</summary><div class="inner">
@@ -1300,6 +1369,7 @@ nav.parts { top: 35px; }
     <p>The doses themselves are too low by at least 13 % at this thickness, because the simulation's pixel is not yet fine enough. That shifts every fit alike, so the ratios between fits do not depend on it.</p>
   </div>
   </div></details>
+  <p class="proj"><b>In the project.</b> The score is R² of the field over the region <code>interior</code>, the scan without the outer 5 nm at each end. In the stricter reading, the two of the 24 cases that are neither equivalent nor behind are not decided: both have 4 positions at 100,000 electrons. <span class="src">Source: <code>metrics</code> in <code>cluster/dpc_pipeline.py</code>; <code>table1</code> → <code>known doping</code> in <code>experiments/referee_checks/equivalence.json</code>; for the 13 %, <code>noise_from_pattern_verdicts</code> in <code>experiments/sim_convergence/convergence_summary.json</code>.</span></p>
 </section>
 
 <section id="smoother">
@@ -1325,6 +1395,8 @@ nav.parts { top: 35px; }
         <div><dt>R² of the field</dt><dd id="m-r2">–</dd></div>
         <div><dt>the fit's own λ</dt><dd id="m-pick">–</dd></div>
       </dl>
+      <p class="what"><span class="tag stored">stored result</span><span>The noisy scan chosen in the menu and the true field, from the stored files of <a class="xref" href="#measure">section 0</a>.</span></p>
+      <p class="what"><span class="tag live2">the project's method, run here</span><span>This page's rewrite of the project's smoother (<code>fit_smoother2</code> in <code>cluster/classical_baseline.py</code>), solved in your browser at the λ on the slider. At the fit's own choice it gives the project's field to a millionth of the peak.</span></p>
     </div>
     <div class="figs">
       <figure><canvas id="m-cv"></canvas><figcaption><span class="key" style="--c:var(--meas)"><i class="dot"></i>measured</span><span class="key" style="--c:var(--ink)"><i></i>true</span><span class="key" style="--c:var(--net)"><i></i>smoother</span><span>Field in MV/cm.</span></figcaption></figure>
@@ -1334,7 +1406,8 @@ nav.parts { top: 35px; }
       <p class="note">The window is a hint: it is centred on the true junction. With 250 positions it changes almost nothing. Choose 4 positions and untick it: the smoother was relying on it.</p>
     </div>
   </div>
-  <p class="srcline">Source: <a href="#src-eilers">Eilers 2003</a> (the same kind of smoother).</p>
+  <p class="proj"><b>In the project.</b> The smoother is the function <code>fit_smoother2</code>. It tries 65 values of λ from 10<sup>−14</sup> to 100 (<code>SMOOTH2_GRID</code>) and keeps the one with the smallest leave-one-out error. Its zero-field term has the weight 0.1. <span class="src">Source: <code>fit_smoother2</code> and <code>smoother2_fit</code> in <code>cluster/classical_baseline.py</code>.</span></p>
+  <p class="src">Source: <a href="#src-eilers">P. H. C. Eilers, “A Perfect Smoother”, <i>Analytical Chemistry</i> 75, 3631–3636 (2003), doi:10.1021/ac034173t</a>: the same kind of smoother, a penalty on bending with the setting chosen by leaving one point out. The zero-field window is the project's own.</p>
 </section>
 
 <section id="gp">
@@ -1357,6 +1430,8 @@ nav.parts { top: 35px; }
         <div><dt>the fit's own ℓ</dt><dd id="g-pick">–</dd></div>
         <div><dt>noise ÷ signal, found</dt><dd id="g-rho">–</dd></div>
       </dl>
+      <p class="what"><span class="tag stored">stored result</span><span>The noisy scan chosen in the menu and the true field, from the stored files of <a class="xref" href="#measure">section 0</a>. The noise level is the one the project's own fit found for this scan, stored with this page's data.</span></p>
+      <p class="what"><span class="tag live2">the project's method, run here</span><span>This page's rewrite of the project's Gaussian process (<code>fit_gp</code> in <code>cluster/classical_baseline.py</code>), solved here at the length on the slider. At the fit's own choice it gives the project's field to a millionth of the peak.</span></p>
     </div>
     <div class="figs">
       <figure><canvas id="g-cv"></canvas><figcaption><span class="key" style="--c:var(--meas)"><i class="dot"></i>measured</span><span class="key" style="--c:var(--ink)"><i></i>true</span><span class="key" style="--c:var(--net)"><i></i>Gaussian process</span><span>Field in MV/cm.</span></figcaption></figure>
@@ -1365,7 +1440,8 @@ nav.parts { top: 35px; }
       <p class="note">A short ℓ lets the curve follow every point; a long one flattens the junction. At 100,000 electrons the fit finds mostly noise and returns an almost flat field. Far from any measured point the curve returns to zero, because zero is its assumption where it has no data.</p>
     </div>
   </div>
-  <p class="srcline">Source: <a href="#src-rasmussen">Rasmussen and Williams, <i>Gaussian Processes for Machine Learning</i></a>.</p>
+  <p class="proj"><b>In the project.</b> The Gaussian process is the function <code>fit_gp</code>. It tries 33 lengths from 0.4 to 200 nm (<code>GP_ELL_GRID_A</code>) with 145 noise levels each (<code>GP_RHO_GRID</code>) and keeps the pair the data make most likely. It has no zero-field window. <span class="src">Source: <code>fit_gp</code> in <code>cluster/classical_baseline.py</code>.</span></p>
+  <p class="src">Source: <a href="#src-rasmussen">C. E. Rasmussen and C. K. I. Williams, <i>Gaussian Processes for Machine Learning</i> (MIT Press, 2006; doi:10.7551/mitpress/3206.001.0001)</a>, chapters 2 (regression), 4 (covariance functions) and 5 (choosing the length and the noise).</p>
 </section>
 
 <section id="leastsq">
@@ -1390,15 +1466,18 @@ nav.parts { top: 35px; }
         <div><dt>best position</dt><dd id="q-bp">–</dd></div>
         <div><dt>best strength</dt><dd id="q-bs">–</dd></div>
       </dl>
+      <p class="what"><span class="tag stored">stored result</span><span>The noisy scan chosen in the menu and the true field, from the stored files of <a class="xref" href="#measure">section 0</a>. The curve that is moved and scaled is the equation's field for the told doping, from the project's code (<code>pb_template</code> in <code>cluster/classical_baseline.py</code>).</span></p>
+      <p class="what"><span class="tag live2">the project's method, run here</span><span>This page's least squares: it tries every position on a fine grid within 10 nm of the true junction, with the best strength at each. The project's fit starts an optimiser from 15 guesses. On the five scans here the two agree to 0.2 %, the step of this page's search.</span></p>
     </div>
     <div class="figs">
       <figure><canvas id="q-cv"></canvas><figcaption><span class="key" style="--c:var(--meas)"><i class="dot"></i>measured</span><span class="key" style="--c:var(--ink)"><i></i>true</span><span class="key" style="--c:var(--net)"><i></i>the equation's field, moved and scaled</span><span>Field in MV/cm.</span></figcaption></figure>
       <figure><canvas id="q-cvL" class="short"></canvas>
         <figcaption><span class="key" style="--c:var(--meas)"><i></i>misfit ÷ the best, at every position (with the best strength for that position)</span><span class="key" style="--c:var(--net)"><i class="dot"></i>the sliders (at the top edge when the misfit is off the scale)</span></figcaption></figure>
-      <p class="note">Positions are in nm from the true junction, and the search covers 10 nm either side, as in the paper. The notebook starts an optimiser from 15 guesses; this page tries every position on a fine grid, which gives the same answer. The equation is applied exactly here. The network applies it softly, with weight 0.1, and that is the main difference between the two.</p>
+      <p class="note">Positions are in nm from the true junction, and the search covers 10 nm either side, as in the project's main comparison. The notebook starts an optimiser from 15 guesses; this page tries every position on a fine grid, which gives the same answer. The equation is applied exactly here. The network applies it softly, with weight 0.1, and that is the main difference between the two.</p>
     </div>
   </div>
-  <p class="srcline">Source: <a href="#src-scipy">Virtanen et al. 2020 (SciPy)</a> (the project's fit uses SciPy).</p>
+  <p class="proj"><b>In the project.</b> The fit is the function <code>fit_pb</code>: two numbers, the strength between 0.05 and 20 and the shift within a fifth of the scan's length either way, which is 10 nm here. The 15 starts are the shifts 0, ±4 and ±8 nm with the strengths 1, 0.5 and 2; the fit with the lowest misfit is kept. <span class="src">Source: <code>fit_pb</code> and <code>pb_template</code> in <code>cluster/classical_baseline.py</code>; the 15 starts, <code>S15</code> in <code>experiments/realistic_cam3_tds/fair_start.py</code>.</span></p>
+  <p class="src">Source: the project's fit uses SciPy's least-squares routine: <a href="#src-scipy">P. Virtanen and others, <i>Nature Methods</i> 17, 261–272 (2020), doi:10.1038/s41592-019-0686-2</a>. The search in the panel is this page's own.</p>
 </section>
 
 <section id="compare">
@@ -1416,6 +1495,8 @@ nav.parts { top: 35px; }
       <div class="row"><button id="c-go" class="go" type="button">Train the network</button></div>
       <div class="tablewrap"><table id="c-table"></table></div>
       <p class="note">"Median of 30 scans" is from the project's stored results, as in the notebook's section 5. Its network column is the project's network trained from 10 starts. One scan can sit well away from the median, mostly at low dose or with few positions.</p>
+      <p class="what"><span class="tag stored">stored result</span><span>The noisy scan chosen in the menu and the true field, from the stored files of <a class="xref" href="#measure">section 0</a>. The column “median of 30 scans” is read from the files named under the chart in <a class="xref" href="#scoring">section 0</a>.</span></p>
+      <p class="what"><span class="tag live2">the project's method, run here</span><span>The four fields and their scores on this one scan are computed here: the three conventional fits by this page's rewrites, at their own choices, and the network at the quick size from one start (3 layers of 32, 1,500 steps).</span></p>
     </div>
     <div class="figs">
       <div class="figs two">
@@ -1458,6 +1539,7 @@ nav.parts { top: 35px; }
       <li><b>The smoother's score with few positions comes with a hint.</b> Its zero-field window is centred on the true junction. <a class="xref" href="#smoother">Section 17</a> lets you remove it.</li>
     </ul>
   </div>
+  <p class="proj"><b>In the project.</b> Each dose in the table is where the median score of the 30 scans crosses 0.8, and each range is the 16th to 84th percentile when the 30 scans are drawn again with replacement. <span class="src">Sources: the smoother and the Gaussian process, <code>crossings</code> in <code>experiments/realistic_cam3_tds/gp_summary.json</code>; least squares from 15 starts, <code>crossings</code> (<code>ls_fair</code>) in <code>experiments/realistic_cam3_tds/fair_start.json</code>; the network from 10 starts, <code>crossings</code> in <code>experiments/truth_free_network/default_summary.json</code>; the network from one start, <code>crossings</code> in <code>experiments/free_junction/verdicts.json</code>; least squares that fits only the position, <code>crossings</code> (<code>pb_shift_blind</code>) in <code>experiments/referee_checks/part2.json</code>, and the 2.7 in <code>ratio</code> of <code>part3.json</code> beside it; the smoother's window, <code>experiments/smoother_window/verdicts.json</code>; equivalence, <code>experiments/referee_checks/equivalence.json</code>.</span></p>
 </section>
 
 <aside class="check"><h3>Check yourself</h3>
@@ -1472,7 +1554,7 @@ nav.parts { top: 35px; }
   <ul class="try">
     <li><b>Run it as it is.</b> Section 5 compares the four fits with the truth, and section 6 shows every dose.</li>
     <li><b>See the fits separate.</b> In section 1 set <code>DOSE = 3e5</code> and <code>NOISE_DRAW = 28</code>, then Run All.</li>
-    <li><b>Try one start near the truth.</b> Set <code>NETWORK_STARTS = 1</code>: the network of the paper's main table. It is trained once, and the whole notebook takes under a minute.</li>
+    <li><b>Try one start near the truth.</b> Set <code>NETWORK_STARTS = 1</code>: the network of the project's main comparison. It is trained once, and the whole notebook takes under a minute.</li>
   </ul>
   <p>How the scan itself is made, from the silicon box to the noisy trace, is on the companion page, <a href="../simulation/index.html">How a scan is simulated</a>.</p>
 </aside>
@@ -2689,7 +2771,7 @@ $('q-best').addEventListener('click', () => { const b = cCache().ls.best; $('q-p
 { // the stored doses
   const ls = D.crossings.find(r => r.fit === 'Least squares').dose, three = v => int(+v.toPrecision(3));
   $('c-dose').innerHTML = '<thead><tr><th>fit</th><th class="n">electrons for a median R² of 0.8</th><th class="n">16 to 84 % range</th><th class="n">compared with least squares</th></tr></thead><tbody>'
-    + D.crossings.map(r => `<tr><td>${r.fit}</td><td class="n">${three(r.dose)}</td><td class="n">${three(r.lo)} to ${three(r.hi)}</td><td class="n">${fmt(r.dose / ls, 2)}</td></tr>`).join('') + '</tbody>';
+    + D.crossings.map(r => `<tr><td>${r.fit.replace(' (Table 1)', '')}</td><td class="n">${three(r.dose)}</td><td class="n">${three(r.lo)} to ${three(r.hi)}</td><td class="n">${fmt(r.dose / ls, 2)}</td></tr>`).join('') + '</tbody>';
 }
 cChoices(); cNew(); redraws.push(cDrawAll);
 
