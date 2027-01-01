@@ -199,8 +199,11 @@ a.xref:hover { color: var(--net); }
 .sitebar a { color: var(--ink); font-weight: 500; text-decoration: none; white-space: nowrap; }
 .sitebar a:hover, .sitebar a:focus-visible { color: var(--net); text-decoration: underline; }
 .sitebar i { font-style: normal; color: var(--net); }
+.sb-pages { display: flex; gap: 22px; }
 .sb-short { display: none; }
-@media (max-width: 560px) { .sb-long { display: none; } .sb-short { display: inline; } }
+@media (max-width: 680px) { .sb-long { display: none; } .sb-short { display: inline; } }
+@media (max-width: 520px) { .sb-num, .sb-the { display: none; } .sb-short { text-transform: capitalize; }
+                                .sb-pages { gap: 16px; } }
 @media print { .sitebar { display: none; } }
 nav.parts { top: 35px; }
 </style>
@@ -208,7 +211,7 @@ nav.parts { top: 35px; }
 <body>
 <div class="sitebar"><div class="sitebar-in" role="navigation" aria-label="Pages of this site">
   <a href="../index.html"><i>&larr;</i> Start page</a>
-  <a href="../simulation/index.html">Page 1: <span class="sb-long">How a scan is simulated</span><span class="sb-short">the simulation</span> <i>&rarr;</i></a>
+  <span class="sb-pages"><a href="../simulation/index.html"><span class="sb-num">Page 1: </span><span class="sb-long">How a scan is simulated</span><span class="sb-short"><span class="sb-the">the </span>simulation</span> <i>&rarr;</i></a><a href="../example/index.html"><span class="sb-num">Page 3: </span><span class="sb-long">One result, worked through</span><span class="sb-short"><span class="sb-the">the </span>example</span> <i>&rarr;</i></a></span>
 </div></div>
 <header class="top">
   <div class="kicker">From examples/walkthrough.ipynb, section 4d</div>
